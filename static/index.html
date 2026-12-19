@@ -1,1 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Little Busters! 对决</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
 
+  <!-- 首页 -->
+  <div id="screen-home" class="screen active">
+    <h1>⚔️ LB 对决</h1>
+    <input id="nickname" maxlength="12" placeholder="输入你的昵称">
+    <button class="big-btn red" id="btn-go-battle">对战</button>
+    <button class="big-btn blue" id="btn-go-rank">查看历史排行</button>
+  </div>
+
+  <!-- 对战入口选择 -->
+  <div id="screen-mode" class="screen">
+    <div class="topbar"><button id="btn-back-home">← 返回</button><span>选择身份</span></div>
+    <button class="big-btn red" id="btn-fight">我要战斗</button>
+    <button class="big-btn green" id="btn-watch">进入观战</button>
+  </div>
+
+  <!-- 房间主界面（战斗/观战共用） -->
+  <div id="screen-room" class="screen">
+    <div class="topbar">
+      <button id="btn-leave-room">← 离开</button>
+      <span id="room-role">房间</span>
+    </div>
+
+    <div id="status-box" class="status-box">加载中...</div>
+
+    <!-- 选角色 -->
+    <div id="char-select-panel" class="panel hidden">
+      <div class="panel-title">选择你的角色</div>
+      <div id="char-grid" class="grid"></div>
+      <button id="btn-ready" class="big-btn green">准备</button>
+    </div>
+
+    <!-- 等待/投票面板 -->
+    <div id="vote-panel" class="panel hidden">
+      <div class="panel-title" id="vote-title">观众投票选武器</div>
+      <div id="vote-timer" class="timer"></div>
+      <div id="vote-grid" class="item-grid"></div>
+    </div>
+
+    <!-- 战斗面板 -->
+    <div id="battle-panel" class="panel hidden">
+      <div class="battle-players">
+        <div class="bplayer" id="bp0">
+          <div class="bp-name">-</div>
+          <div class="bp-char">-</div>
+          <div class="hp-bar"><div class="hp-fill"></div></div>
+          <div class="hp-text">500/500</div>
+          <div class="bp-item">武器：-</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="bplayer" id="bp1">
+          <div class="bp-name">-</div>
+          <div class="bp-char">-</div>
+          <div class="hp-bar"><div class="hp-fill"></div></div>
+          <div class="hp-text">500/500</div>
+          <div class="bp-item">武器：-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 日志 -->
+    <div id="log-box" class="log-box"></div>
+  </div>
+
+  <!-- 排行榜 -->
+  <div id="screen-rank" class="screen">
+    <div class="topbar"><button id="btn-back-home2">← 返回</button><span>历史排行</span></div>
+    <div id="rank-list" class="rank-list"></div>
+  </div>
+
+</div>
+<script src="/static/app.js?v=2"></script>
+</body>
+</html>
