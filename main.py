@@ -34,36 +34,36 @@ CHARACTERS = {
 
 # ==================== 道具数据（v3.1对称克制） ====================
 ITEMS = [
-    {"name": "Pocky 饼干",       "atk": 14, "counter": "佐佐美吃剩的可颂", "spd": 7,  "eva": 1, "crit": 2},
-    {"name": "饭团",             "atk": 16, "counter": "宿舍枕头",       "spd": 6,  "eva": 0, "crit": 1},
-    {"name": "甜甜圈",           "atk": 13, "counter": "棒球手套",       "spd": 6,  "eva": 1, "crit": 2},
-    {"name": "棒棒糖",           "atk": 12, "counter": "橡皮",           "spd": 7,  "eva": 1, "crit": 3},
-    {"name": "鼓（叶留佳的铃鼓）", "atk": 18, "counter": "直尺",         "spd": 4,  "eva": 0, "crit": 2},
-    {"name": "剑道护手",         "atk": 20, "counter": "铅笔",           "spd": 3,  "eva": 0, "crit": 4},
-    {"name": "旧硬币",           "atk": 15, "counter": "折纸",           "spd": 9,  "eva": 2, "crit": 2},
-    {"name": "海带小零食",       "atk": 11, "counter": "便签纸",         "spd": 7,  "eva": 1, "crit": 1},
-    {"name": "佐佐美吃剩的可颂", "atk": 17, "counter": "黑板擦",         "spd": 6,  "eva": 1, "crit": 2},
-    {"name": "情书",             "atk": 9,  "counter": "鼓（叶留佳的铃鼓）", "spd": 10, "eva": 2, "crit": 3, "effect": "love_letter"},
-    {"name": "直尺",             "atk": 16, "counter": "剑道竹刀",       "spd": 5,  "eva": 0, "crit": 2},
-    {"name": "橡皮",             "atk": 13, "counter": "美鱼的漫画书",   "spd": 8,  "eva": 2, "crit": 2},
-    {"name": "粉笔",             "atk": 15, "counter": "书签",           "spd": 7,  "eva": 1, "crit": 2},
-    {"name": "铅笔",             "atk": 14, "counter": "甜甜圈",         "spd": 8,  "eva": 1, "crit": 3},
-    {"name": "玻璃弹珠",         "atk": 17, "counter": "Pocky 饼干",     "spd": 9,  "eva": 3, "crit": 2},
-    {"name": "折纸",             "atk": 12, "counter": "棒棒糖",         "spd": 8,  "eva": 2, "crit": 1},
-    {"name": "便签纸",           "atk": 10, "counter": "猫铃铛",         "spd": 10, "eva": 3, "crit": 1},
-    {"name": "书签",             "atk": 11, "counter": "旧硬币",         "spd": 9,  "eva": 2, "crit": 1},
-    {"name": "刺绣徽章",         "atk": 18, "counter": "食堂咖喱饭",     "spd": 7,  "eva": 1, "crit": 3},
-    {"name": "模拟木刀",         "atk": 21, "counter": "刺绣徽章",       "spd": 2,  "eva": 0, "crit": 4},
-    {"name": "棒球",             "atk": 19, "counter": "剑道护手",       "spd": 6,  "eva": 1, "crit": 3},
-    {"name": "棒球手套",         "atk": 18, "counter": "棒球",           "spd": 4,  "eva": 0, "crit": 2},
-    {"name": "食堂咖喱饭",       "atk": 17, "counter": "饭团",           "spd": 5,  "eva": 0, "crit": 1},
-    {"name": "美鱼的漫画书",     "atk": 13, "counter": "情书",           "spd": 5,  "eva": 1, "crit": 2},
-    {"name": "剑道竹刀",         "atk": 20, "counter": "模拟木刀",       "spd": 3,  "eva": 0, "crit": 4},
-    {"name": "宿舍枕头",         "atk": 14, "counter": "来谷的小提琴",   "spd": 4,  "eva": 1, "crit": 1},
-    {"name": "来谷的小提琴",     "atk": 18, "counter": "猫粮",           "spd": 2,  "eva": 0, "crit": 4},
-    {"name": "黑板擦",           "atk": 15, "counter": "粉笔",           "spd": 5,  "eva": 1, "crit": 2},
-    {"name": "猫粮",             "atk": 12, "counter": "海带小零食",     "spd": 7,  "eva": 1, "crit": 1},
-    {"name": "猫铃铛",           "atk": 13, "counter": "玻璃弹珠",       "spd": 10, "eva": 3, "crit": 2},
+    {"name": "Pocky 饼干",           "atk": 14, "counter": "佐佐美吃剩的可颂", "spd": 7,  "eva": 1, "crit": 2},
+    {"name": "饭团",                 "atk": 16, "counter": "宿舍枕头",       "spd": 6,  "eva": 0, "crit": 1},
+    {"name": "甜甜圈",               "atk": 13, "counter": "棒球手套",       "spd": 6,  "eva": 1, "crit": 2},
+    {"name": "棒棒糖",               "atk": 12, "counter": "橡皮",           "spd": 7,  "eva": 1, "crit": 3},
+    {"name": "鼓（叶留佳的铃鼓）",     "atk": 18, "counter": "直尺",           "spd": 4,  "eva": 0, "crit": 2},
+    {"name": "剑道护手",             "atk": 20, "counter": "铅笔",           "spd": 3,  "eva": 0, "crit": 4},
+    {"name": "旧硬币",               "atk": 15, "counter": "折纸",           "spd": 9,  "eva": 2, "crit": 2},
+    {"name": "海带小零食",           "atk": 11, "counter": "便签纸",         "spd": 7,  "eva": 1, "crit": 1},
+    {"name": "佐佐美吃剩的可颂",     "atk": 17, "counter": "黑板擦",         "spd": 6,  "eva": 1, "crit": 2},
+    {"name": "情书",                 "atk": 9,  "counter": "鼓（叶留佳的铃鼓）", "spd": 10, "eva": 2, "crit": 3, "effect": "love_letter"},
+    {"name": "直尺",                 "atk": 16, "counter": "剑道竹刀",       "spd": 5,  "eva": 0, "crit": 2},
+    {"name": "橡皮",                 "atk": 13, "counter": "美鱼的漫画书",   "spd": 8,  "eva": 2, "crit": 2},
+    {"name": "粉笔",                 "atk": 15, "counter": "书签",           "spd": 7,  "eva": 1, "crit": 2},
+    {"name": "铅笔",                 "atk": 14, "counter": "甜甜圈",         "spd": 8,  "eva": 1, "crit": 3},
+    {"name": "玻璃弹珠",             "atk": 17, "counter": "Pocky 饼干",     "spd": 9,  "eva": 3, "crit": 2},
+    {"name": "折纸",                 "atk": 12, "counter": "棒棒糖",         "spd": 8,  "eva": 2, "crit": 1},
+    {"name": "便签纸",               "atk": 10, "counter": "猫铃铛",         "spd": 10, "eva": 3, "crit": 1},
+    {"name": "书签",                 "atk": 11, "counter": "旧硬币",         "spd": 9,  "eva": 2, "crit": 1},
+    {"name": "刺绣徽章",             "atk": 18, "counter": "食堂咖喱饭",     "spd": 7,  "eva": 1, "crit": 3},
+    {"name": "模拟木刀",             "atk": 21, "counter": "刺绣徽章",       "spd": 2,  "eva": 0, "crit": 4},
+    {"name": "棒球",                 "atk": 19, "counter": "剑道护手",       "spd": 6,  "eva": 1, "crit": 3},
+    {"name": "棒球手套",             "atk": 18, "counter": "棒球",           "spd": 4,  "eva": 0, "crit": 2},
+    {"name": "食堂咖喱饭",           "atk": 17, "counter": "饭团",           "spd": 5,  "eva": 0, "crit": 1},
+    {"name": "美鱼的漫画书",         "atk": 13, "counter": "情书",           "spd": 5,  "eva": 1, "crit": 2},
+    {"name": "剑道竹刀",             "atk": 20, "counter": "模拟木刀",       "spd": 3,  "eva": 0, "crit": 4},
+    {"name": "宿舍枕头",             "atk": 14, "counter": "来谷的小提琴",   "spd": 4,  "eva": 1, "crit": 1},
+    {"name": "来谷的小提琴",         "atk": 18, "counter": "猫粮",           "spd": 2,  "eva": 0, "crit": 4},
+    {"name": "黑板擦",               "atk": 15, "counter": "粉笔",           "spd": 5,  "eva": 1, "crit": 2},
+    {"name": "猫粮",                 "atk": 12, "counter": "海带小零食",     "spd": 7,  "eva": 1, "crit": 1},
+    {"name": "猫铃铛",               "atk": 13, "counter": "玻璃弹珠",       "spd": 10, "eva": 3, "crit": 2},
 ]
 ITEM_MAP = {it["name"]: it for it in ITEMS}
 
@@ -274,9 +274,7 @@ def begin_battle():
     room["phase"] = "fighting"
     room["next_attack_time"] = time.time() + 1.0
 
-    logs = [
-        f"⚔️ 对战开始：{p0['name']}({p0['char']})【{item0}】 VS {p1['name']}({p1['char']})【{item1}】"
-    ]
+    logs = [f"⚔️ 对战开始：{p0['name']}({p0['char']})【{item0}】 VS {p1['name']}({p1['char']})【{item1}】"]
     for p in (p0, p1):
         for m in p["mods"]["msgs"]:
             logs.append(f"✨ {p['name']}触发：{m}")
@@ -299,7 +297,6 @@ def do_one_attack():
     atk_item = ITEM_MAP[atk["item"]]
     dfd_item = ITEM_MAP[dfd["item"]]
 
-    # 先判闪避（防守方）
     eva_rate = dfd_char["eva"] + dfd_item["eva"] + dfd["mods"]["eva_pp"]
     if random.random() * 100 < eva_rate:
         room["log"].append(
@@ -314,7 +311,6 @@ def do_one_attack():
         room["next_attack_time"] = time.time() + ATTACK_INTERVAL
         return
 
-    # 再判暴击（攻击方）
     crit_rate = atk_char["crit"] + atk_item["crit"] + atk["mods"]["crit_pp"]
     is_crit = random.random() * 100 < crit_rate
 
@@ -435,7 +431,8 @@ class PlayerReq(BaseModel):
 
 class CharReq(BaseModel):
     player_id: str
-    char: str
+    char: str = ""
+    name: str = ""
 
 class ReadyReq(BaseModel):
     player_id: str
@@ -463,6 +460,61 @@ def join_battle(req: PlayerReq):
     name = req.name.strip() or "无名玩家"
     room["fighters"].append({"id": req.player_id, "name": name, "char": "", "ready": False, "last_seen": now})
     room["phase"] = "choosing"
+    return {"ok": True}
+
+@app.post("/api/leave_battle")
+def leave_battle(req: PlayerReq):
+    room["fighters"] = [f for f in room["fighters"] if f["id"] != req.player_id]
+    if room["phase"] in ("choosing", "voting") and len(room["fighters"]) < 2:
+        room["phase"] = "choosing" if room["fighters"] else "idle"
+        room["votes"] = {}
+        room["log"] = []
+    return {"ok": True}
+
+@app.post("/api/choose_char")
+def choose_char(req: CharReq):
+    target_char = (req.char or req.name or "").strip()
+    if target_char not in CHARACTERS:
+        return {"ok": False, "msg": "角色不存在：" + target_char}
+    now = time.time()
+    for f in room["fighters"]:
+        if f["id"] == req.player_id:
+            if room["phase"] not in ("choosing", "idle"):
+                return {"ok": False, "msg": "当前不能改角色，phase=" + str(room["phase"])}
+            f["char"] = target_char
+            f["ready"] = False
+            f["last_seen"] = now
+            return {"ok": True}
+    return {"ok": False, "msg": "你不在战斗席，player_id=" + req.player_id}
+
+@app.post("/api/ready")
+def ready(req: ReadyReq):
+    for f in room["fighters"]:
+        if f["id"] == req.player_id:
+            if not f["char"]:
+                return {"ok": False, "msg": "请先选择角色"}
+            f["ready"] = req.ready
+            f["last_seen"] = time.time()
+            return {"ok": True}
+    return {"ok": False, "msg": "你不在战斗席"}
+
+@app.post("/api/watch")
+def watch(req: PlayerReq):
+    room["spectators"][req.player_id] = {"name": req.name or "观众", "last_seen": time.time()}
+    return {"ok": True}
+
+@app.post("/api/vote")
+def vote(req: VoteReq):
+    now = time.time()
+    if req.player_id in room["spectators"]:
+        room["spectators"][req.player_id]["last_seen"] = now
+    if room["phase"] != "voting":
+        return {"ok": False, "msg": "不在投票阶段"}
+    if any(f["id"] == req.player_id for f in room["fighters"]):
+        return {"ok": False, "msg": "战斗者不能投票"}
+    if req.item not in ITEM_MAP:
+        return {"ok": False, "msg": "道具不存在"}
+    room["votes"][req.player_id] = req.item
     return {"ok": True}
 
 @app.get("/api/room_state")
