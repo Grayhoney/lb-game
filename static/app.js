@@ -249,14 +249,21 @@ function renderCharGrid(myFighter) {
       d.className = 'char-card';
       d.dataset.char = name;
       d.innerHTML = `
-        <img src="/static/${m.q}" alt="${name}">
+        <img src="/static/${m.q}" alt="${name}" draggable="false">
         <div class="cname">${name}</div>
         <div>攻${m.atk} 防${m.def} 机${m.spd}</div>
         <div>闪${m.eva}% 暴${m.crit}%</div>`;
       d.onclick = async () => {
-        await api('/api/choose_char', 'POST', {player_id: playerId, char: name});
-        poll();
-      };
+  try {
+    const res = await api('/api/choose_char', 'POST', {player_id: playerId, char: name});
+    if (!res.ok) {
+      alert('选择失败：' + (res.msg || '未知原因'));
+    }
+    poll();
+  } catch (e) {
+    alert('请求出错：' + e.message);
+  }
+};
       grid.appendChild(d);
     });
     grid.dataset.built = '1';
