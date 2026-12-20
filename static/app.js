@@ -9,6 +9,7 @@ const el = id => document.getElementById(id);
 let myRole = 'none';
 let pollTimer = null;
 let lastLogKey = '';
+let lastSelectedChar = '';
 
 const CHAR_META = {
   "来谷唯湖": {atk:15,def:6,spd:9,eva:2,crit:4,q:"lai_q.jpg",full:"lai_full.jpg"},
@@ -94,10 +95,16 @@ function show(id) {
 function getNick() { return (el('nickname').value || '').trim(); }
 
 async function api(url, method='GET', body=null) {
-  const opt = { method, headers: {'Content-Type':'application/json'} };
+  const opt = { method, headers: {'Content-Type':'application/json'}, cache: 'no-store' };
   if (body) opt.body = JSON.stringify(body);
   const r = await fetch(url, opt);
-  return r.json();
+  const text = await r.text();
+  let data = {};
+  try { data = JSON.parse(text); } catch (e) { data = { raw: text }; }
+  if (!r.ok) {
+    data._http_status = r.status;
+  }
+  return data;
 }
 
 el('nickname').value = urlParams.get('nick') || localStorage.getItem('lb_nickname') || '';
@@ -111,7 +118,7 @@ el('btn-go-rank').onclick = async () => {
   const data = await api('/api/ranking');
   const box = el('rank-list');
   box.innerHTML = '';
-  if (!data.ranking.length) {
+  if (!data.ranking || !data.ranking.length) {
     box.innerHTML = '<div style="text-align:center;color:#aaa">暂无战绩</div>';
     return;
   }
@@ -132,7 +139,7 @@ el('btn-fight').onclick = async () => {
   const name = getNick();
   if (!name) { alert('战斗请先输入昵称'); return; }
   const res = await api('/api/join_battle', 'POST', {player_id: playerId, name});
-  if (!res.ok) { alert(res.msg || '无法加入'); return; }
+  if (!res.ok) { alert(res.msg || JSON.stringify(res)); return; }
   myRole = 'fighter';
   show('screen-room');
   startPoll();
@@ -220,7 +227,6 @@ function render(s) {
     battlePanel.classList.add('hidden');
   }
 
-  // BGM
   if (s.phase === 'fighting') {
     tryPlayBgm();
   } else {
@@ -238,42 +244,53 @@ function render(s) {
 
 function renderCharGrid(myFighter) {
   const grid = el('char-grid');
-  if (grid.dataset.built === '1') {
-    grid.querySelectorAll('.char-card').forEach(c => {
-      c.classList.toggle('selected', c.dataset.char === myFighter.char);
-    });
-  } else {
+  if (grid.dataset.built !== '1') {
     grid.innerHTML = '';
-    Object.entries(CHAR_META).forEach(([name, m]) => {
-      const d = document.createElement('div');
-      d.className = 'char-card';
-      d.dataset.char = name;
-      d.innerHTML = `
-        <img src="/static/${m.q}" alt="${name}" draggable="false">
-        <div class="cname">${name}</div>
-        <div>攻${m.atk} 防${m.def} 机${m.spd}</div>
-        <div>闪${m.eva}% 暴${m.crit}%</div>`;
-      d.onclick = async () => {
-  try {
-    const res = await api('/api/choose_char', 'POST', {player_id: playerId, char: name});
-    if (!res.ok) {
-      alert('选择失败：' + (res.msg || '未知原因'));
-    }
-    poll();
-  } catch (e) {
-    alert('请求出错：' + e.message);
-  }
-};
-      grid.appendChild(d);
+    Object.entries(CHAR_META).forEach(([charName, m]) => {
+      const card = document.createElement('div');
+      card.className = 'char-card';
+      card.dataset.char = charName;
+      card.innerHTML =
+        '<img src="/static/' + m.q + '" alt="' + charName + '" draggable="false">' +
+        '<div class="cname">' + charName + '</div>' +
+        '<div>攻' + m.atk + ' 防' + m.def + ' 机' + m.spd + '</div>' +
+        '<div>闪' + m.eva + '% 暴' + m.crit + '%</div>';
+
+      card.addEventListener('click', async () => {
+        lastSelectedChar = charName;
+        grid.querySelectorAll('.char-card').forEach(c => {
+          c.classList.toggle('selected', c.dataset.char === charName);
+        });
+        try {
+          const res = await api('/api/choose_char', 'POST', {
+            player_id: playerId,
+            char: charName
+          });
+          if (!res.ok) {
+            alert('选择失败：' + JSON.stringify(res));
+          }
+          poll();
+        } catch (e) {
+          alert('请求出错：' + e.message);
+        }
+      });
+      grid.appendChild(card);
     });
     grid.dataset.built = '1';
   }
+
+  const selected = myFighter.char || lastSelectedChar;
+  grid.querySelectorAll('.char-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.char === selected);
+  });
+
   const btn = el('btn-ready');
   btn.textContent = myFighter.ready ? '已准备（点击取消）' : '准备';
   btn.onclick = async () => {
     unlockAudio();
-    if (!myFighter.char) { alert('请先选择角色'); return; }
-    await api('/api/ready', 'POST', {player_id: playerId, ready: !myFighter.ready});
+    if (!myFighter.char && !lastSelectedChar) { alert('请先选择角色'); return; }
+    const res = await api('/api/ready', 'POST', {player_id: playerId, ready: !myFighter.ready});
+    if (!res.ok) alert('准备失败：' + JSON.stringify(res));
     poll();
   };
 }
@@ -322,10 +339,12 @@ function fillBattlePlayer(id, p) {
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function(c) {
-    if (c === '&') return '\u0026amp;';
-    if (c === '<') return '\u0026lt;';
-    if (c === '>') return '\u0026gt;';
-    if (c === '"') return '\u0026quot;';
-    return '\u0026#39;';
+    return {
+      '&': '&' + 'amp;',
+      '<': '&' + 'lt;',
+      '>': '&' + 'gt;',
+      '"': '&' + 'quot;',
+      "'": '&' + '#39;'
+    }[c];
   });
 }
