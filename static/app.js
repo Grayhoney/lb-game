@@ -28,9 +28,9 @@ const CHAR_META = {
 };
 
 const ITEMS_LIST = [
-  ["Pocky 饼干",14,"佐佐美吃剩的可颂",7,1,2],
-  ["饭团",16,"宿舍枕头",6,0,1],
-  ["甜甜圈",13,"棒球手套",6,1,2],
+  ["Pocky 饼干",14,"甜甜圈",7,1,2],
+  ["饭团",16,"食堂咖喱饭",6,0,1],
+  ["甜甜圈",13,"棒棒糖",6,1,2],
   ["棒棒糖",12,"橡皮",7,1,3],
   ["鼓（叶留佳的铃鼓）",18,"直尺",4,0,2],
   ["剑道护手",20,"铅笔",3,0,4],
@@ -60,7 +60,6 @@ const ITEMS_LIST = [
   ["猫铃铛",13,"玻璃弹珠",10,3,2]
 ];
 
-// ===== BGM =====
 const bgm = new Audio('/static/bgm_battle.mp3');
 bgm.loop = true;
 bgm.volume = 0.7;
@@ -101,9 +100,7 @@ async function api(url, method='GET', body=null) {
   const text = await r.text();
   let data = {};
   try { data = JSON.parse(text); } catch (e) { data = { raw: text }; }
-  if (!r.ok) {
-    data._http_status = r.status;
-  }
+  if (!r.ok) data._http_status = r.status;
   return data;
 }
 
@@ -189,7 +186,7 @@ function render(s) {
     choosing: '等待战斗者选择角色并准备...',
     voting: '观众投票选武器中...',
     fighting: '⚔️ 自动对战中...',
-    finished: s.winner ? `🏆 ${s.winner.name} 获胜！` : '战斗结束'
+    finished: s.winner ? `🏆 ${s.winner.name} 获胜！（10秒后重置房间）` : '战斗结束'
   };
   el('status-box').textContent = phases[s.phase] || s.phase;
 
@@ -252,9 +249,7 @@ function renderCharGrid(myFighter) {
       card.dataset.char = charName;
       card.innerHTML =
         '<img src="/static/' + m.q + '" alt="' + charName + '" draggable="false">' +
-        '<div class="cname">' + charName + '</div>' +
-        '<div>攻' + m.atk + ' 防' + m.def + ' 机' + m.spd + '</div>' +
-        '<div>闪' + m.eva + '% 暴' + m.crit + '%</div>';
+        '<div class="cname">' + charName + '</div>';
 
       card.addEventListener('click', async () => {
         lastSelectedChar = charName;
@@ -266,9 +261,7 @@ function renderCharGrid(myFighter) {
             player_id: playerId,
             char: charName
           });
-          if (!res.ok) {
-            alert('选择失败：' + JSON.stringify(res));
-          }
+          if (!res.ok) alert('选择失败：' + JSON.stringify(res));
           poll();
         } catch (e) {
           alert('请求出错：' + e.message);
@@ -329,8 +322,8 @@ function fillBattlePlayer(id, p) {
   const meta = CHAR_META[p.char] || {};
   box.querySelector('.bp-name').textContent = p.name;
   box.querySelector('.bp-char').textContent = p.char;
-  box.querySelector('.hp-text').textContent = `${p.hp}/100`;
-  box.querySelector('.hp-fill').style.width = (p.hp / 100 * 100) + '%';
+  box.querySelector('.hp-text').textContent = `${p.hp}/200`;
+  box.querySelector('.hp-fill').style.width = (p.hp / 200 * 100) + '%';
   box.querySelector('.bp-item').textContent = `武器：${p.item}`;
   const img = box.querySelector('.bp-img');
   const src = meta.full ? `/static/${meta.full}` : '';
